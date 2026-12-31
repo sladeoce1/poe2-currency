@@ -130,7 +130,7 @@
 <body>
   <div class="wrap">
     <h1>PoE2 Currency Rates</h1>
-    <p class="sub">Live data · updates every 20 seconds</p>
+    <p class="sub">Live data Â· updates every 20 seconds</p>
 
     <!-- Scroll of Wisdom -->
     <div class="card">
@@ -139,7 +139,7 @@
         <img class="icon" src="https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyIdentification.webp" alt="Scroll of Wisdom" />
         1 Scroll of Wisdom
       </div>
-      <div class="rate">˜ <span id="wisdom-ex">—</span> Exalted</div>
+      <div class="rate">Ëœ <span id="wisdom-ex">â€”</span> Exalted</div>
     </div>
 
     <!-- Chaos -->
@@ -149,7 +149,7 @@
         <img class="icon" src="https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp" alt="Chaos Orb" />
         1 Chaos
       </div>
-      <div class="rate">˜ <span id="chaos-ex">—</span> Exalted</div>
+      <div class="rate">Ëœ <span id="chaos-ex">â€”</span> Exalted</div>
     </div>
 
     <!-- Divine -->
@@ -159,7 +159,7 @@
         <img class="icon" src="https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyModValues.webp" alt="Divine Orb" />
         1 Divine
       </div>
-      <div class="rate">˜ <span id="divine-ex">—</span> Exalted</div>
+      <div class="rate">Ëœ <span id="divine-ex">â€”</span> Exalted</div>
     </div>
 
     <!-- Mirror -->
@@ -169,7 +169,7 @@
         <img class="icon" src="https://cdn.poedb.tw/image/Art/2DItems/Currency/CurrencyDuplicate.webp" alt="Mirror of Kalandra" />
         1 Mirror
       </div>
-      <div class="rate">˜ <span id="mirror-div">—</span> Divine</div>
+      <div class="rate">Ëœ <span id="mirror-div">â€”</span> Divine</div>
     </div>
 
     <!-- Side boxes -->
@@ -181,7 +181,7 @@
                onerror="this.style.display='none'" />
           Headhunter
         </div>
-        <div class="rate">˜ <span id="hh-div">300</span> Div</div>
+        <div class="rate">Ëœ <span id="hh-div">300</span> Div</div>
       </div>
 
       <div class="side-card">
@@ -190,11 +190,11 @@
           <img class="icon" src="https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQmVsdHMvVW5pcXVlcy9NYWdlYmxvb2QiLCJ3IjoyLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/79ac3ce7d3/Mageblood.png" alt="Mageblood" />
           Mageblood
         </div>
-        <div class="rate">˜ <span id="mb-div">600</span> Div</div>
+        <div class="rate">Ëœ <span id="mb-div">600</span> Div</div>
       </div>
     </div>
 
-    <p class="updated">Last updated: <span id="last-updated">—</span></p>
+    <p class="updated">Last updated: <span id="last-updated">â€”</span></p>
     <p class="note">
       Live data via Cloudflare Worker proxy.<br>
       Source: <a href="https://poe.ninja/poe2/economy" target="_blank" rel="noopener">poe.ninja</a>
@@ -215,7 +215,7 @@
     };
 
     function formatNumber(n) {
-      if (n == null || isNaN(n)) return "—";
+      if (n == null || isNaN(n)) return "â€”";
       if (n < 1) return Number(n).toFixed(3).replace(/\.?0+$/, "");
       if (n < 10) return Number(n).toFixed(1);
       return Math.round(n).toLocaleString();
