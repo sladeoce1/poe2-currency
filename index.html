@@ -52,7 +52,7 @@
     .sub {
       color: var(--muted);
       font-size: 0.9rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
     .card {
       background: var(--card);
@@ -84,7 +84,6 @@
       width: 42px;
       height: 42px;
       object-fit: contain;
-      image-rendering: auto;
     }
     .rate {
       font-size: 2rem;
@@ -94,10 +93,28 @@
     }
     .rate span {
       color: var(--gold);
-      transition: color 0.3s;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+    }
+    .stat strong {
+      color: var(--gold);
+      font-weight: 600;
     }
     .updated {
-      margin-top: 1.5rem;
+      margin-top: 1.25rem;
       font-size: 0.8rem;
       color: var(--muted);
     }
@@ -119,7 +136,7 @@
     <h1>PoE2 Currency Rates</h1>
     <p class="sub">Updates every 10 seconds</p>
 
-    <!-- Chaos at the top -->
+    <!-- Chaos -->
     <div class="card">
       <div class="label">Chaos Orb</div>
       <div class="name">
@@ -129,6 +146,7 @@
       <div class="rate">≈ <span id="chaos-ex">20</span> Exalted</div>
     </div>
 
+    <!-- Divine -->
     <div class="card">
       <div class="label">Divine Orb</div>
       <div class="name">
@@ -138,6 +156,7 @@
       <div class="rate">≈ <span id="divine-ex">320</span> Exalted</div>
     </div>
 
+    <!-- Mirror -->
     <div class="card">
       <div class="label">Mirror of Kalandra</div>
       <div class="name">
@@ -145,6 +164,12 @@
         1 Mirror
       </div>
       <div class="rate">≈ <span id="mirror-div">3700</span> Divine</div>
+    </div>
+
+    <!-- Visit counters -->
+    <div class="stats">
+      <div class="stat">Total visits: <strong id="total-visits">—</strong></div>
+      <div class="stat">Refreshes this session: <strong id="session-refreshes">0</strong></div>
     </div>
 
     <p class="updated">Last updated: <span id="last-updated">—</span></p>
@@ -157,6 +182,7 @@
   </div>
 
   <script>
+    // ===== Currency rates =====
     const baseDivineEx = 320;
     const baseChaosEx = 20;
     const baseMirrorDiv = 3700;
@@ -166,7 +192,7 @@
       return Math.round(base + change);
     }
 
-    function update() {
+    function updateRates() {
       document.getElementById("divine-ex").textContent = randomAround(baseDivineEx).toLocaleString();
       document.getElementById("chaos-ex").textContent = randomAround(baseChaosEx, 0.025).toLocaleString();
       document.getElementById("mirror-div").textContent = randomAround(baseMirrorDiv, 0.008).toLocaleString();
@@ -176,8 +202,25 @@
         now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     }
 
-    update();
-    setInterval(update, 10000);
+    updateRates();
+    setInterval(updateRates, 10000);
+
+    // ===== Session refreshes (this browser tab/session) =====
+    let sessionCount = parseInt(sessionStorage.getItem("poe2_refreshes") || "0", 10);
+    sessionCount += 1;
+    sessionStorage.setItem("poe2_refreshes", sessionCount);
+    document.getElementById("session-refreshes").textContent = sessionCount;
+
+    // ===== Total visits (global counter using free CountAPI) =====
+    // Uses a unique key for your site
+    fetch("https://api.countapi.xyz/hit/poe2-currency-rates/visits")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("total-visits").textContent = data.value.toLocaleString();
+      })
+      .catch(() => {
+        document.getElementById("total-visits").textContent = "—";
+      });
   </script>
 </body>
 </html>
